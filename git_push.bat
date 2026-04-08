@@ -1,7 +1,7 @@
 @echo off
 
 REM === CONFIG ===
-set REPO_PATH=C:\path\to\loc_lights
+set REPO_PATH=C:\Users\Space\OneDrive\Documents\loc_lights
 set BRANCH=main
 
 REM === CHECK MESSAGE ===
@@ -13,7 +13,11 @@ if "%~1"=="" (
 )
 
 REM === GO TO REPO ===
-cd /d %REPO_PATH%
+cd /d "%REPO_PATH%" || (
+    echo Failed to find repo path!
+    pause
+    exit /b
+)
 
 echo.
 echo ===== GIT STATUS =====
@@ -26,6 +30,9 @@ git add .
 echo.
 echo ===== COMMITTING =====
 git commit -m "%~1"
+if %errorlevel% neq 0 (
+    echo Nothing to commit or commit failed.
+)
 
 echo.
 echo ===== PUSHING =====
